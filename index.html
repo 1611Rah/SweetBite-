@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risol Sweet Bite</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="main-header">
+        <div>
+            <h1>Risol Sweet Bite</h1>
+            <p>Website pemesanan Risol Sweet Bite dengan sistem Admin dan Client</p>
+        </div>
+        <nav><button onclick="showPage('clientPage')">Client</button><button
+                onclick="showPage('adminLoginPage')">Admin</button></nav>
+    </header>
+    <main id="clientPage" class="page">
+        <section class="hero">
+            <div>
+                <h2>Pesan Risol sesukamu sweet</h2>
+                <p>Pilih menu, masukkan jumlah, lalu checkout. Data menu diambil dari sistem Admin.</p><button
+                    onclick="scrollToMenu()">Lihat Menu</button>
+            </div><img src="assets/logo.jpeg" alt="Risol Sweet Bite">
+        </section>
+        <section id="clientMenu" class="section">
+            <h2>Menu Makanan</h2>
+            
+            <div id="productList" class="product-grid"></div>
+        </section>
+        <section class="section">
+            <h2>Keranjang Pesanan</h2>
+            <div id="cartList" class="cart-box"></div>
+            <div class="form-card">
+                <h3>Data Pemesan</h3><input type="text" id="customerName" placeholder="Nama pemesan"><textarea
+                    id="customerAddress" placeholder="Alamat / catatan pesanan"></textarea><button
+                    onclick="checkoutOrder()">Checkout Pesanan</button>
+            </div>
+        </section>
+    </main>
+    <main id="adminLoginPage" class="page hidden">
+        <section class="login-card">
+            <h2>Login Admin</h2>
+            <p>Username: <b>admin</b> | Password: <b>123</b></p><input type="text" id="adminUser"
+                placeholder="Username"><input type="password" id="adminPass" placeholder="Password"><button
+                onclick="loginAdmin()">Masuk Admin</button>
+        </section>
+    </main>
+    <main id="adminPage" class="page hidden">
+        <section class="admin-layout">
+            <aside class="sidebar">
+                <h2>Admin</h2><button onclick="openAdminTab('dashboardTab')">Dashboard</button><button
+                    onclick="openAdminTab('produkTab')">CRUD Produk</button><button
+                    onclick="openAdminTab('kategoriTab')">CRUD Kategori</button><button
+                    onclick="openAdminTab('promoTab')">CRUD Promo</button><button
+                    onclick="openAdminTab('pesananTab')">CRUD Pesanan</button><button
+                    onclick="logoutAdmin()">Logout</button>
+            </aside>
+            <section class="admin-content">
+                <div id="dashboardTab" class="admin-tab">
+                    <h2>Dashboard Admin</h2>
+                    <div class="stats">
+                        <div>
+                            <h3 id="statProduk">0</h3>
+                            <p>Total Produk</p>
+                        </div>
+                        <div>
+                            <h3 id="statKategori">0</h3>
+                            <p>Total Kategori</p>
+                        </div>
+                        <div>
+                            <h3 id="statPromo">0</h3>
+                            <p>Total Promo</p>
+                        </div>
+                        <div>
+                            <h3 id="statPesanan">0</h3>
+                            <p>Total Pesanan</p>
+                        </div>
+                    </div>
+                    <p class="note">Perubahan data di Admin otomatis tampil di Client karena memakai localStorage.</p>
+                </div>
+                <div id="produkTab" class="admin-tab hidden">
+                    <h2>CRUD Produk</h2>
+                    <div class="form-grid"><input type="hidden" id="productId"><input type="text" id="productName"
+                            placeholder="Nama produk"><input type="number" id="productPrice" placeholder="Harga"><select
+                            id="productCategory"></select><input type="text" id="productImage"
+                            placeholder="Nama gambar, contoh: mix a.jpeg"><textarea id="productDesc"
+                            placeholder="Deskripsi produk"></textarea><button onclick="saveProduct()">Simpan
+                            Produk</button><button onclick="resetProductForm()" class="btn-secondary">Reset</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama</th>
+                                <th>Harga</th>
+                                <th>Kategori</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productTable"></tbody>
+                    </table>
+                </div>
+                <div id="kategoriTab" class="admin-tab hidden">
+                    <h2>CRUD Kategori</h2>
+                    <div class="form-grid"><input type="hidden" id="categoryId"><input type="text" id="categoryName"
+                            placeholder="Nama kategori"><input type="text" id="categoryInfo"
+                            placeholder="Keterangan"><button onclick="saveCategory()">Simpan Kategori</button><button
+                            onclick="resetCategoryForm()" class="btn-secondary">Reset</button></div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Kategori</th>
+                                <th>Keterangan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categoryTable"></tbody>
+                    </table>
+                </div>
+                <div id="promoTab" class="admin-tab hidden">
+                    <h2>CRUD Promo</h2>
+                    <div class="form-grid"><input type="hidden" id="promoId"><input type="text" id="promoTitle"
+                            placeholder="Judul promo"><input type="text" id="promoInfo"
+                            placeholder="Keterangan promo"><button onclick="savePromo()">Simpan Promo</button><button
+                            onclick="resetPromoForm()" class="btn-secondary">Reset</button></div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Promo</th>
+                                <th>Keterangan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="promoTable"></tbody>
+                    </table>
+                </div>
+                <div id="pesananTab" class="admin-tab hidden">
+                    <h2>CRUD Pesanan</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama</th>
+                                <th>Pesanan</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orderTable"></tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
